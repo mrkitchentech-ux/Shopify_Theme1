@@ -1,0 +1,306 @@
+{% comment %}
+  Header section - Converted from React component
+{% endcomment %}
+
+<header class="header header--modern" style="background-color: {{ section.settings.header_bg_color }}; position: sticky; top: 0; z-index: 50;">
+  <div class="header__wrapper page-width">
+    <div class="header__inner">
+      <!-- Logo -->
+      <div class="header__logo">
+        {%- if section.settings.logo != blank -%}
+          <a href="{{ routes.root_url }}" class="header__logo-link">
+            <img
+              src="{{ section.settings.logo | image_url: width: section.settings.logo_width }}"
+              alt="{{ shop.name | escape }}"
+              width="{{ section.settings.logo_width }}"
+              height="{{ section.settings.logo_height }}"
+              loading="lazy"
+            >
+          </a>
+        {%- else -%}
+          <a href="{{ routes.root_url }}" class="header__logo-text" style="font-size: {{ section.settings.logo_font_size }}px; color: {{ section.settings.logo_color }};">
+            {{ section.settings.brand_name | default: shop.name | escape }}
+          </a>
+        {%- endif -%}
+      </div>
+
+      <!-- Desktop Navigation -->
+      <nav class="header__navigation header__navigation--desktop">
+        {%- if section.settings.menu != blank -%}
+          <ul class="navigation__list">
+            {%- for link in linklists[section.settings.menu].links -%}
+              <li class="navigation__item">
+                <a href="{{ link.url }}" class="navigation__link" style="color: {{ section.settings.nav_text_color }};">
+                  {{ link.title | escape }}
+                </a>
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </nav>
+
+      <!-- Actions -->
+      <div class="header__actions">
+        <!-- Search Button -->
+        {%- if section.settings.show_search -%}
+          <button class="header__action-btn header__search-btn" aria-label="Search">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.35-4.35"></path>
+            </svg>
+          </button>
+        {%- endif -%}
+
+        <!-- User Account Button -->
+        {%- if section.settings.show_account and shop.customer_accounts_enabled -%}
+          <a href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" class="header__action-btn header__account-btn" aria-label="Account">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </a>
+        {%- endif -%}
+
+        <!-- Cart Button -->
+        <a href="{{ routes.cart_url }}" class="header__action-btn header__cart-btn" aria-label="Shopping Cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="m1 1 4 4 13 1 2 8H6l-2-8z"></path>
+          </svg>
+          <span class="header__cart-count" data-cart-count>{{ cart.item_count }}</span>
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button class="header__action-btn header__menu-btn header__menu-btn--mobile" aria-label="Menu" onclick="toggleMobileMenu()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <div class="header__mobile-menu" id="mobile-menu">
+      <nav class="header__navigation header__navigation--mobile">
+        {%- if section.settings.menu != blank -%}
+          <ul class="navigation__list navigation__list--mobile">
+            {%- for link in linklists[section.settings.menu].links -%}
+              <li class="navigation__item">
+                <a href="{{ link.url }}" class="navigation__link" style="color: {{ section.settings.nav_text_color }};">
+                  {{ link.title | escape }}
+                </a>
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </nav>
+    </div>
+  </div>
+</header>
+
+<!-- Search Modal -->
+{%- if section.settings.show_search -%}
+  <div class="search-modal" id="search-modal">
+    <div class="search-modal__overlay" onclick="closeSearchModal()"></div>
+    <div class="search-modal__content">
+      <form action="{{ routes.search_url }}" method="get" class="search-form">
+        <input
+          type="search"
+          name="q"
+          value="{{ search.terms | escape }}"
+          placeholder="{{ 'general.search.search' | t }}"
+          class="search-form__input"
+          autofocus
+        >
+        <button type="submit" class="search-form__button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.35-4.35"></path>
+          </svg>
+        </button>
+      </form>
+    </div>
+  </div>
+{%- endif -%}
+
+<script>
+  function toggleMobileMenu() {
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenu.classList.toggle('header__mobile-menu--open');
+  }
+
+  {%- if section.settings.show_search -%}
+    function openSearchModal() {
+      document.getElementById('search-modal').classList.add('search-modal--open');
+    }
+
+    function closeSearchModal() {
+      document.getElementById('search-modal').classList.remove('search-modal--open');
+    }
+
+    // Add event listeners
+    document.addEventListener('DOMContentLoaded', function() {
+      const searchBtn = document.querySelector('.header__search-btn');
+      if (searchBtn) {
+        searchBtn.addEventListener('click', openSearchModal);
+      }
+    });
+  {%- endif -%}
+</script>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Logo Settings"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo Image"
+    },
+    {
+      "type": "text",
+      "id": "brand_name",
+      "label": "Brand Name",
+      "default": "BrightSmile",
+      "info": "Used when no logo image is set"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "min": 50,
+      "max": 300,
+      "step": 10,
+      "default": 120,
+      "unit": "px",
+      "label": "Logo Width"
+    },
+    {
+      "type": "range",
+      "id": "logo_height",
+      "min": 50,
+      "max": 300,
+      "step": 10,
+      "default": 60,
+      "unit": "px",
+      "label": "Logo Height"
+    },
+    {
+      "type": "range",
+      "id": "logo_font_size",
+      "min": 16,
+      "max": 48,
+      "step": 2,
+      "default": 24,
+      "unit": "px",
+      "label": "Brand Name Font Size"
+    },
+    {
+      "type": "color",
+      "id": "logo_color",
+      "label": "Brand Name Color",
+      "default": "#000000"
+    },
+    {
+      "type": "header",
+      "content": "Navigation Settings"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "default": "main-menu",
+      "label": "Main Menu"
+    },
+    {
+      "type": "color",
+      "id": "nav_text_color",
+      "label": "Navigation Text Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "nav_hover_color",
+      "label": "Navigation Hover Color",
+      "default": "#007bff"
+    },
+    {
+      "type": "header",
+      "content": "Header Appearance"
+    },
+    {
+      "type": "color",
+      "id": "header_bg_color",
+      "label": "Header Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_shadow",
+      "default": true,
+      "label": "Show Header Shadow"
+    },
+    {
+      "type": "header",
+      "content": "Action Buttons"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_search",
+      "default": true,
+      "label": "Show Search Button"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_account",
+      "default": true,
+      "label": "Show Account Button"
+    },
+    {
+      "type": "color",
+      "id": "action_btn_color",
+      "label": "Action Button Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "cart_count_bg",
+      "label": "Cart Count Background",
+      "default": "#007bff"
+    },
+    {
+      "type": "color",
+      "id": "cart_count_text",
+      "label": "Cart Count Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Mobile Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "mobile_menu_overlay",
+      "default": true,
+      "label": "Mobile Menu Overlay Background"
+    },
+    {
+      "type": "color",
+      "id": "mobile_menu_bg",
+      "label": "Mobile Menu Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "mobile_menu_text",
+      "label": "Mobile Menu Text Color",
+      "default": "#000000"
+    }
+  ]
+}
+{% endschema %}

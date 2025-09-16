@@ -1,0 +1,839 @@
+[
+  {
+    "name": "Theme Settings",
+    "settings": [
+      {
+        "type": "header",
+        "content": "General Settings"
+      },
+      {
+        "type": "text",
+        "id": "site_title",
+        "label": "Site Title",
+        "default": "BrightSmile",
+        "info": "The main title of your website"
+      },
+      {
+        "type": "textarea",
+        "id": "site_description",
+        "label": "Site Description",
+        "default": "Professional teeth whitening solutions that deliver amazing results. Transform your smile with our safe and effective products.",
+        "info": "Brief description of your website"
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon",
+        "info": "Upload a small icon for your website (16x16 or 32x32 pixels)"
+      },
+      {
+        "type": "header",
+        "content": "Color Scheme"
+      },
+      {
+        "type": "color",
+        "id": "primary_color",
+        "label": "Primary Color",
+        "default": "#007bff"
+      },
+      {
+        "type": "color",
+        "id": "secondary_color",
+        "label": "Secondary Color",
+        "default": "#6c757d"
+      },
+      {
+        "type": "color",
+        "id": "accent_color",
+        "label": "Accent Color",
+        "default": "#ff6b6b"
+      },
+      {
+        "type": "color",
+        "id": "background_color",
+        "label": "Background Color",
+        "default": "#ffffff"
+      },
+      {
+        "type": "color",
+        "id": "text_color",
+        "label": "Text Color",
+        "default": "#000000"
+      },
+      {
+        "type": "header",
+        "content": "Typography"
+      },
+      {
+        "type": "font_picker",
+        "id": "heading_font",
+        "label": "Heading Font",
+        "default": "assistant_n4"
+      },
+      {
+        "type": "font_picker",
+        "id": "body_font",
+        "label": "Body Font",
+        "default": "assistant_n4"
+      },
+      {
+        "type": "range",
+        "id": "base_font_size",
+        "min": 12,
+        "max": 20,
+        "step": 1,
+        "default": 16,
+        "unit": "px",
+        "label": "Base Font Size"
+      },
+      {
+        "type": "header",
+        "content": "Layout Settings"
+      },
+      {
+        "type": "range",
+        "id": "page_width",
+        "min": 1000,
+        "max": 1600,
+        "step": 50,
+        "default": 1200,
+        "unit": "px",
+        "label": "Page Width"
+      },
+      {
+        "type": "range",
+        "id": "section_padding",
+        "min": 20,
+        "max": 100,
+        "step": 10,
+        "default": 60,
+        "unit": "px",
+        "label": "Section Padding"
+      },
+      {
+        "type": "header",
+        "content": "Promotional Bar Settings"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_promotional_bar",
+        "default": true,
+        "label": "Show Promotional Bar"
+      },
+      {
+        "type": "text",
+        "id": "promotional_message",
+        "label": "Promotional Message",
+        "default": "LIMITED TIME: 30% OFF + FREE SHIPPING on orders over $50"
+      },
+      {
+        "type": "text",
+        "id": "promotional_icon",
+        "label": "Promotional Icon/Emoji",
+        "default": "🎉",
+        "info": "Add an emoji or icon to display on both sides of the message"
+      },
+      {
+        "type": "url",
+        "id": "promotional_link_url",
+        "label": "Promotional Link URL",
+        "info": "Optional: Make the message clickable"
+      },
+      {
+        "type": "text",
+        "id": "promotional_background_gradient",
+        "label": "Promotional Background Gradient",
+        "default": "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+        "info": "CSS gradient value"
+      },
+      {
+        "type": "color",
+        "id": "promotional_text_color",
+        "label": "Promotional Text Color",
+        "default": "#ffffff"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_promotional_close_button",
+        "default": true,
+        "label": "Show Close Button"
+      },
+      {
+        "type": "header",
+        "content": "Trust Badges Settings"
+      },
+      {
+        "type": "color",
+        "id": "trust_badges_background_color",
+        "label": "Trust Badges Background Color",
+        "default": "#ffffff"
+      },
+      {
+        "type": "color",
+        "id": "trust_badges_icon_bg_color",
+        "label": "Trust Badges Icon Background Color",
+        "default": "rgba(0, 123, 255, 0.1)"
+      },
+      {
+        "type": "color",
+        "id": "trust_badges_icon_color",
+        "label": "Trust Badges Icon Color",
+        "default": "#007bff"
+      },
+      {
+        "type": "color",
+        "id": "trust_badges_title_color",
+        "label": "Trust Badges Title Color",
+        "default": "#000000"
+      },
+      {
+        "type": "color",
+        "id": "trust_badges_description_color",
+        "label": "Trust Badges Description Color",
+        "default": "#666666"
+      },
+      {
+        "type": "color",
+        "id": "trust_badges_link_color",
+        "label": "Trust Badges Link Color",
+        "default": "#007bff"
+      },
+      {
+        "type": "select",
+        "id": "trust_badges_columns_desktop",
+        "options": [
+          {
+            "value": "2",
+            "label": "2 columns"
+          },
+          {
+            "value": "3",
+            "label": "3 columns"
+          },
+          {
+            "value": "4",
+            "label": "4 columns"
+          },
+          {
+            "value": "5",
+            "label": "5 columns"
+          }
+        ],
+        "default": "4",
+        "label": "Desktop columns"
+      },
+      {
+        "type": "select",
+        "id": "trust_badges_columns_mobile",
+        "options": [
+          {
+            "value": "1",
+            "label": "1 column"
+          },
+          {
+            "value": "2",
+            "label": "2 columns"
+          }
+        ],
+        "default": "2",
+        "label": "Mobile columns"
+      },
+      {
+        "type": "header",
+        "content": "Header Settings"
+      },
+      {
+        "type": "image_picker",
+        "id": "header_logo",
+        "label": "Header Logo Image"
+      },
+      {
+        "type": "text",
+        "id": "header_brand_name",
+        "label": "Header Brand Name",
+        "default": "BrightSmile",
+        "info": "Used when no logo image is set"
+      },
+      {
+        "type": "range",
+        "id": "header_logo_width",
+        "min": 50,
+        "max": 300,
+        "step": 10,
+        "default": 120,
+        "unit": "px",
+        "label": "Header Logo Width"
+      },
+      {
+        "type": "range",
+        "id": "header_logo_height",
+        "min": 50,
+        "max": 300,
+        "step": 10,
+        "default": 60,
+        "unit": "px",
+        "label": "Header Logo Height"
+      },
+      {
+        "type": "range",
+        "id": "header_logo_font_size",
+        "min": 16,
+        "max": 48,
+        "step": 2,
+        "default": 24,
+        "unit": "px",
+        "label": "Header Brand Name Font Size"
+      },
+      {
+        "type": "color",
+        "id": "header_logo_color",
+        "label": "Header Brand Name Color",
+        "default": "#000000"
+      },
+      {
+        "type": "link_list",
+        "id": "header_menu",
+        "default": "main-menu",
+        "label": "Header Main Menu"
+      },
+      {
+        "type": "color",
+        "id": "header_nav_text_color",
+        "label": "Header Navigation Text Color",
+        "default": "#000000"
+      },
+      {
+        "type": "color",
+        "id": "header_nav_hover_color",
+        "label": "Header Navigation Hover Color",
+        "default": "#007bff"
+      },
+      {
+        "type": "color",
+        "id": "header_bg_color",
+        "label": "Header Background Color",
+        "default": "#ffffff"
+      },
+      {
+        "type": "checkbox",
+        "id": "header_show_shadow",
+        "default": true,
+        "label": "Show Header Shadow"
+      },
+      {
+        "type": "checkbox",
+        "id": "header_show_search",
+        "default": true,
+        "label": "Show Search Button"
+      },
+      {
+        "type": "checkbox",
+        "id": "header_show_account",
+        "default": true,
+        "label": "Show Account Button"
+      },
+      {
+        "type": "color",
+        "id": "header_action_btn_color",
+        "label": "Header Action Button Color",
+        "default": "#000000"
+      },
+      {
+        "type": "color",
+        "id": "header_cart_count_bg",
+        "label": "Header Cart Count Background",
+        "default": "#007bff"
+      },
+      {
+        "type": "color",
+        "id": "header_cart_count_text",
+        "label": "Header Cart Count Text Color",
+        "default": "#ffffff"
+      },
+      {
+        "type": "checkbox",
+        "id": "header_mobile_menu_overlay",
+        "default": true,
+        "label": "Mobile Menu Overlay Background"
+      },
+      {
+        "type": "color",
+        "id": "header_mobile_menu_bg",
+        "label": "Header Mobile Menu Background",
+        "default": "#ffffff"
+      },
+      {
+        "type": "color",
+        "id": "header_mobile_menu_text",
+        "label": "Header Mobile Menu Text Color",
+        "default": "#000000"
+      },
+      {
+        "type": "header",
+        "content": "Hero Banner Settings"
+      },
+      {
+        "type": "text",
+        "id": "hero_background_gradient",
+        "label": "Hero Background Gradient",
+        "default": "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+        "info": "CSS gradient value"
+      },
+      {
+        "type": "range",
+        "id": "hero_section_height",
+        "min": 50,
+        "max": 100,
+        "step": 5,
+        "default": 100,
+        "unit": "vh",
+        "label": "Hero Section Height"
+      },
+      {
+        "type": "range",
+        "id": "hero_pattern_opacity",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "default": 10,
+        "unit": "%",
+        "label": "Hero Background Pattern Opacity"
+      },
+      {
+        "type": "text",
+        "id": "hero_heading",
+        "label": "Hero Main Heading",
+        "default": "Bright White<br/>Smile Today"
+      },
+      {
+        "type": "color",
+        "id": "hero_heading_color",
+        "label": "Hero Heading Color",
+        "default": "#ffffff"
+      },
+      {
+        "type": "textarea",
+        "id": "hero_subheading",
+        "label": "Hero Subheading",
+        "default": "Professional teeth whitening that delivers amazing results in just minutes. Get the confident smile you deserve."
+      },
+      {
+        "type": "color",
+        "id": "hero_subheading_color",
+        "label": "Hero Subheading Color",
+        "default": "rgba(255, 255, 255, 0.9)"
+      },
+      {
+        "type": "checkbox",
+        "id": "hero_show_trust_indicators",
+        "default": true,
+        "label": "Show Trust Indicators"
+      },
+      {
+        "type": "checkbox",
+        "id": "hero_show_rating",
+        "default": true,
+        "label": "Show Rating"
+      },
+      {
+        "type": "text",
+        "id": "hero_rating_text",
+        "label": "Hero Rating Text",
+        "default": "4.9/5 Rating"
+      },
+      {
+        "type": "checkbox",
+        "id": "hero_show_approval",
+        "default": true,
+        "label": "Show Approval Badge"
+      },
+      {
+        "type": "text",
+        "id": "hero_approval_text",
+        "label": "Hero Approval Text",
+        "default": "Dentist Approved"
+      },
+      {
+        "type": "color",
+        "id": "hero_trust_text_color",
+        "label": "Hero Trust Text Color",
+        "default": "rgba(255, 255, 255, 0.8)"
+      },
+      {
+        "type": "text",
+        "id": "hero_primary_button_label",
+        "label": "Hero Primary Button Label",
+        "default": "Order Now - 30% OFF"
+      },
+      {
+        "type": "url",
+        "id": "hero_primary_button_link",
+        "label": "Hero Primary Button Link"
+      },
+      {
+        "type": "color",
+        "id": "hero_primary_button_bg",
+        "label": "Hero Primary Button Background",
+        "default": "#ff6b6b"
+      },
+      {
+        "type": "color",
+        "id": "hero_primary_button_text",
+        "label": "Hero Primary Button Text Color",
+        "default": "#ffffff"
+      },
+      {
+        "type": "text",
+        "id": "hero_secondary_button_label",
+        "label": "Hero Secondary Button Label",
+        "default": "Learn More"
+      },
+      {
+        "type": "url",
+        "id": "hero_secondary_button_link",
+        "label": "Hero Secondary Button Link"
+      },
+      {
+        "type": "color",
+        "id": "hero_secondary_button_border",
+        "label": "Hero Secondary Button Border Color",
+        "default": "#ffffff"
+      },
+      {
+        "type": "color",
+        "id": "hero_secondary_button_text",
+        "label": "Hero Secondary Button Text Color",
+        "default": "#ffffff"
+      },
+      {
+        "type": "checkbox",
+        "id": "hero_show_features",
+        "default": true,
+        "label": "Show Features"
+      },
+      {
+        "type": "text",
+        "id": "hero_feature_1_text",
+        "label": "Hero Feature 1 Title",
+        "default": "Free Shipping"
+      },
+      {
+        "type": "text",
+        "id": "hero_feature_1_subtitle",
+        "label": "Hero Feature 1 Subtitle",
+        "default": "On orders over $50"
+      },
+      {
+        "type": "text",
+        "id": "hero_feature_2_text",
+        "label": "Hero Feature 2 Title",
+        "default": "Fast Results"
+      },
+      {
+        "type": "text",
+        "id": "hero_feature_2_subtitle",
+        "label": "Hero Feature 2 Subtitle",
+        "default": "See results instantly"
+      },
+      {
+        "type": "color",
+        "id": "hero_feature_icon_bg",
+        "label": "Hero Feature Icon Background",
+        "default": "rgba(255, 255, 255, 0.2)"
+      },
+      {
+        "type": "color",
+        "id": "hero_feature_text_color",
+        "label": "Hero Feature Text Color",
+        "default": "rgba(255, 255, 255, 0.9)"
+      },
+      {
+        "type": "color",
+        "id": "hero_feature_subtitle_color",
+        "label": "Hero Feature Subtitle Color",
+        "default": "rgba(255, 255, 255, 0.7)"
+      },
+      {
+        "type": "image_picker",
+        "id": "hero_product_image",
+        "label": "Hero Product Image"
+      },
+      {
+        "type": "checkbox",
+        "id": "hero_show_discount_badge",
+        "default": true,
+        "label": "Show Discount Badge"
+      },
+      {
+        "type": "text",
+        "id": "hero_discount_percentage",
+        "label": "Hero Discount Percentage",
+        "default": "30%"
+      },
+      {
+        "type": "text",
+        "id": "hero_discount_text",
+        "label": "Hero Discount Text",
+        "default": "OFF Today"
+      },
+      {
+        "type": "color",
+        "id": "hero_discount_badge_bg",
+        "label": "Hero Discount Badge Background",
+        "default": "rgba(255, 255, 255, 0.2)"
+      },
+      {
+        "type": "color",
+        "id": "hero_discount_badge_text",
+        "label": "Hero Discount Badge Text Color",
+        "default": "#ffffff"
+      },
+      {
+        "type": "checkbox",
+        "id": "hero_show_stock_badge",
+        "default": true,
+        "label": "Show Stock Badge"
+      },
+      {
+        "type": "text",
+        "id": "hero_stock_text",
+        "label": "Hero Stock Text",
+        "default": "In Stock"
+      },
+      {
+        "type": "color",
+        "id": "hero_stock_badge_bg",
+        "label": "Hero Stock Badge Background",
+        "default": "rgba(255, 255, 255, 0.2)"
+      },
+      {
+        "type": "color",
+        "id": "hero_stock_badge_text",
+        "label": "Hero Stock Badge Text Color",
+        "default": "#ffffff"
+      },
+      {
+        "type": "color",
+        "id": "hero_stock_indicator_color",
+        "label": "Hero Stock Indicator Color",
+        "default": "#4ade80"
+      },
+      {
+        "type": "header",
+        "content": "Footer Settings"
+      },
+      {
+        "type": "image_picker",
+        "id": "footer_logo",
+        "label": "Footer Logo Image"
+      },
+      {
+        "type": "text",
+        "id": "footer_brand_name",
+        "label": "Footer Brand Name",
+        "default": "BrightSmile",
+        "info": "Used when no logo image is set"
+      },
+      {
+        "type": "range",
+        "id": "footer_logo_width",
+        "min": 50,
+        "max": 300,
+        "step": 10,
+        "default": 120,
+        "unit": "px",
+        "label": "Footer Logo Width"
+      },
+      {
+        "type": "range",
+        "id": "footer_logo_height",
+        "min": 50,
+        "max": 300,
+        "step": 10,
+        "default": 60,
+        "unit": "px",
+        "label": "Footer Logo Height"
+      },
+      {
+        "type": "textarea",
+        "id": "footer_company_description",
+        "label": "Footer Company Description",
+        "default": "Professional teeth whitening solutions that deliver amazing results. Transform your smile with our safe and effective products."
+      },
+      {
+        "type": "checkbox",
+        "id": "footer_show_social_media",
+        "default": true,
+        "label": "Show Social Media Links"
+      },
+      {
+        "type": "url",
+        "id": "footer_facebook_url",
+        "label": "Footer Facebook URL"
+      },
+      {
+        "type": "url",
+        "id": "footer_instagram_url",
+        "label": "Footer Instagram URL"
+      },
+      {
+        "type": "url",
+        "id": "footer_twitter_url",
+        "label": "Footer Twitter URL"
+      },
+      {
+        "type": "checkbox",
+        "id": "footer_show_quick_links",
+        "default": true,
+        "label": "Show Quick Links"
+      },
+      {
+        "type": "text",
+        "id": "footer_quick_links_heading",
+        "label": "Footer Quick Links Heading",
+        "default": "Quick Links"
+      },
+      {
+        "type": "link_list",
+        "id": "footer_quick_links_menu",
+        "default": "footer",
+        "label": "Footer Quick Links Menu"
+      },
+      {
+        "type": "checkbox",
+        "id": "footer_show_customer_service",
+        "default": true,
+        "label": "Show Customer Service"
+      },
+      {
+        "type": "text",
+        "id": "footer_customer_service_heading",
+        "label": "Footer Customer Service Heading",
+        "default": "Customer Service"
+      },
+      {
+        "type": "link_list",
+        "id": "footer_customer_service_menu",
+        "default": "footer",
+        "label": "Footer Customer Service Menu"
+      },
+      {
+        "type": "checkbox",
+        "id": "footer_show_contact_info",
+        "default": true,
+        "label": "Show Contact Information"
+      },
+      {
+        "type": "text",
+        "id": "footer_contact_heading",
+        "label": "Footer Contact Heading",
+        "default": "Get in Touch"
+      },
+      {
+        "type": "text",
+        "id": "footer_phone_number",
+        "label": "Footer Phone Number",
+        "default": "1-800-BRIGHT-SMILE"
+      },
+      {
+        "type": "text",
+        "id": "footer_email_address",
+        "label": "Footer Email Address",
+        "default": "support@brightsmile.com"
+      },
+      {
+        "type": "textarea",
+        "id": "footer_address",
+        "label": "Footer Address",
+        "default": "123 Smile Street, Dental City, DC 12345"
+      },
+      {
+        "type": "text",
+        "id": "footer_copyright_text",
+        "label": "Footer Copyright Text",
+        "default": "BrightSmile"
+      },
+      {
+        "type": "text",
+        "id": "footer_copyright_suffix",
+        "label": "Footer Copyright Suffix",
+        "default": "All rights reserved."
+      },
+      {
+        "type": "checkbox",
+        "id": "footer_show_bottom_links",
+        "default": true,
+        "label": "Show Bottom Links"
+      },
+      {
+        "type": "url",
+        "id": "footer_privacy_policy_url",
+        "label": "Footer Privacy Policy URL"
+      },
+      {
+        "type": "url",
+        "id": "footer_terms_of_service_url",
+        "label": "Footer Terms of Service URL"
+      },
+      {
+        "type": "url",
+        "id": "footer_cookie_policy_url",
+        "label": "Footer Cookie Policy URL"
+      },
+      {
+        "type": "color",
+        "id": "footer_bg_color",
+        "label": "Footer Background Color",
+        "default": "#1a1a1a"
+      },
+      {
+        "type": "color",
+        "id": "footer_brand_color",
+        "label": "Footer Brand Name Color",
+        "default": "#ffffff"
+      },
+      {
+        "type": "color",
+        "id": "footer_description_color",
+        "label": "Footer Description Text Color",
+        "default": "rgba(255, 255, 255, 0.8)"
+      },
+      {
+        "type": "color",
+        "id": "footer_heading_color",
+        "label": "Footer Section Heading Color",
+        "default": "#ffffff"
+      },
+      {
+        "type": "color",
+        "id": "footer_link_color",
+        "label": "Footer Link Color",
+        "default": "rgba(255, 255, 255, 0.8)"
+      },
+      {
+        "type": "color",
+        "id": "footer_contact_text_color",
+        "label": "Footer Contact Text Color",
+        "default": "rgba(255, 255, 255, 0.8)"
+      },
+      {
+        "type": "color",
+        "id": "footer_border_color",
+        "label": "Footer Border Color",
+        "default": "rgba(255, 255, 255, 0.2)"
+      },
+      {
+        "type": "color",
+        "id": "footer_copyright_color",
+        "label": "Footer Copyright Text Color",
+        "default": "rgba(255, 255, 255, 0.6)"
+      },
+      {
+        "type": "color",
+        "id": "footer_bottom_link_color",
+        "label": "Footer Bottom Link Color",
+        "default": "rgba(255, 255, 255, 0.6)"
+      }
+    ]
+  }
+]

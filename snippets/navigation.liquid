@@ -1,0 +1,26 @@
+{% comment %}
+  Navigation snippet
+{% endcomment %}
+
+<nav class="navigation">
+  <ul class="navigation__list">
+    {%- for link in linklists[section.settings.menu].links -%}
+      <li class="navigation__item">
+        <a href="{{ link.url }}" class="navigation__link">
+          {{ link.title | escape }}
+        </a>
+        {%- if link.links != blank -%}
+          <ul class="navigation__submenu">
+            {%- for childlink in link.links -%}
+              <li class="navigation__submenu-item">
+                <a href="{{ childlink.url }}" class="navigation__submenu-link">
+                  {{ childlink.title | escape }}
+                </a>
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </li>
+    {%- endfor -%}
+  </ul>
+</nav>

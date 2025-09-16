@@ -1,0 +1,13 @@
+{% comment %}
+  Progress component - Converted from React component
+  Usage: {% render 'progress', value: 50, max: 100, class: 'custom-class' %}
+{% endcomment %}
+
+{%- assign progress_value = value | default: 0 -%}
+{%- assign progress_max = max | default: 100 -%}
+{%- assign progress_class = class | default: '' -%}
+{%- assign progress_id = id | default: 'progress' -%}
+
+<div class="progress {{ progress_class }}" role="progressbar" aria-valuenow="{{ progress_value }}" aria-valuemin="0" aria-valuemax="{{ progress_max }}">
+  <div class="progress__bar" style="width: {{ progress_value }}%;"></div>
+</div>

@@ -1,0 +1,38 @@
+{% comment %}
+  Breadcrumb component - Converted from React component
+  Usage: {% render 'breadcrumb', items: breadcrumb_items, separator: '>', class: 'custom-class' %}
+{% endcomment %}
+
+{%- assign breadcrumb_items = items | default: '' -%}
+{%- assign breadcrumb_separator = separator | default: '>' -%}
+{%- assign breadcrumb_class = class | default: '' -%}
+
+<nav class="breadcrumb {{ breadcrumb_class }}" aria-label="breadcrumb">
+  <ol class="breadcrumb__list">
+    {%- if breadcrumb_items != blank -%}
+      {%- assign items_array = breadcrumb_items | split: ',' -%}
+      {%- for item in items_array -%}
+        {%- assign item_parts = item | split: ':' -%}
+        {%- assign item_text = item_parts[0] | strip -%}
+        {%- assign item_url = item_parts[1] | default: '' | strip -%}
+        {%- assign is_last = forloop.last -%}
+        
+        <li class="breadcrumb__item">
+          {%- if item_url != blank and not is_last -%}
+            <a href="{{ item_url }}" class="breadcrumb__link">{{ item_text | escape }}</a>
+          {%- else -%}
+            <span class="breadcrumb__page"{% if is_last %} role="link" aria-disabled="true" aria-current="page"{% endif %}>
+              {{ item_text | escape }}
+            </span>
+          {%- endif -%}
+        </li>
+        
+        {%- unless is_last -%}
+          <li class="breadcrumb__separator" role="presentation" aria-hidden="true">
+            {{ breadcrumb_separator | escape }}
+          </li>
+        {%- endunless -%}
+      {%- endfor -%}
+    {%- endif -%}
+  </ol>
+</nav>

@@ -1,0 +1,42 @@
+{% comment %}
+  Select component - Converted from React component
+  Usage: {% render 'select', name: 'select-name', options: select_options, placeholder: 'Select option', class: 'custom-class' %}
+{% endcomment %}
+
+{%- assign select_name = name | default: 'select' -%}
+{%- assign select_options = options | default: '' -%}
+{%- assign select_placeholder = placeholder | default: 'Select an option' -%}
+{%- assign select_class = class | default: '' -%}
+{%- assign select_id = id | default: select_name -%}
+{%- assign select_value = value | default: '' -%}
+{%- assign select_disabled = disabled | default: false -%}
+
+<div class="select-wrapper {{ select_class }}">
+  <select id="{{ select_id }}" 
+          name="{{ select_name }}" 
+          class="select"
+          {% if select_disabled %}disabled{% endif %}>
+    {%- if select_placeholder != blank -%}
+      <option value="" {% if select_value == blank %}selected{% endif %} disabled>{{ select_placeholder | escape }}</option>
+    {%- endif -%}
+    
+    {%- if select_options != blank -%}
+      {%- assign options_array = select_options | split: ',' -%}
+      {%- for option in options_array -%}
+        {%- assign option_parts = option | split: ':' -%}
+        {%- assign option_value = option_parts[0] | strip -%}
+        {%- assign option_text = option_parts[1] | default: option_value | strip -%}
+        
+        <option value="{{ option_value | escape }}" {% if select_value == option_value %}selected{% endif %}>
+          {{ option_text | escape }}
+        </option>
+      {%- endfor -%}
+    {%- endif -%}
+  </select>
+  
+  <div class="select__icon">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="6,9 12,15 18,9"></polyline>
+    </svg>
+  </div>
+</div>

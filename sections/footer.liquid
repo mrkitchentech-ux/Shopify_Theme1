@@ -1,0 +1,415 @@
+{% comment %}
+  Footer section - Converted from React component
+{% endcomment %}
+
+<footer class="footer footer--modern" style="background-color: {{ section.settings.footer_bg_color }};">
+  <div class="footer__content page-width">
+    <div class="footer__grid">
+      <!-- Company Info -->
+      <div class="footer__block footer__company-info">
+        {%- if section.settings.logo != blank -%}
+          <div class="footer__logo">
+            <img
+              src="{{ section.settings.logo | image_url: width: 200 }}"
+              alt="{{ shop.name | escape }}"
+              width="{{ section.settings.logo_width }}"
+              height="{{ section.settings.logo_height }}"
+              loading="lazy"
+            >
+          </div>
+        {%- else -%}
+          <div class="footer__brand-name" style="color: {{ section.settings.brand_color }};">
+            {{ section.settings.brand_name | default: shop.name | escape }}
+          </div>
+        {%- endif -%}
+        
+        {%- if section.settings.company_description != blank -%}
+          <p class="footer__description" style="color: {{ section.settings.description_color }};">
+            {{ section.settings.company_description | escape }}
+          </p>
+        {%- endif -%}
+        
+        <!-- Social Media Links -->
+        {%- if section.settings.show_social_media -%}
+          <div class="footer__social">
+            {%- if section.settings.facebook_url != blank -%}
+              <a href="{{ section.settings.facebook_url }}" class="footer__social-link" aria-label="Facebook">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                </svg>
+              </a>
+            {%- endif -%}
+            
+            {%- if section.settings.instagram_url != blank -%}
+              <a href="{{ section.settings.instagram_url }}" class="footer__social-link" aria-label="Instagram">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 6.62 5.367 11.987 11.988 11.987s11.987-5.367 11.987-11.987C24.014 5.367 18.647.001 12.017.001zM8.449 16.988c-1.297 0-2.448-.49-3.323-1.297C4.198 14.895 3.708 13.744 3.708 12.447s.49-2.448 1.418-3.323c.875-.807 2.026-1.297 3.323-1.297s2.448.49 3.323 1.297c.928.875 1.418 2.026 1.418 3.323s-.49 2.448-1.418 3.244c-.875.807-2.026 1.297-3.323 1.297zm7.83-9.781h-1.418V4.789h1.418v2.418zm-1.418 1.297h1.418v8.449h-1.418V8.504zm-6.412 3.943c0-1.297 1.06-2.357 2.357-2.357s2.357 1.06 2.357 2.357-1.06 2.357-2.357 2.357-2.357-1.06-2.357-2.357z"/>
+                </svg>
+              </a>
+            {%- endif -%}
+            
+            {%- if section.settings.twitter_url != blank -%}
+              <a href="{{ section.settings.twitter_url }}" class="footer__social-link" aria-label="Twitter">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+                </svg>
+              </a>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      <!-- Quick Links -->
+      {%- if section.settings.show_quick_links and section.settings.quick_links_menu != blank -%}
+        <div class="footer__block">
+          <h3 class="footer__block-heading" style="color: {{ section.settings.heading_color }};">
+            {{ section.settings.quick_links_heading | default: "Quick Links" }}
+          </h3>
+          <nav class="footer__nav">
+            {%- for link in linklists[section.settings.quick_links_menu].links -%}
+              <a href="{{ link.url }}" class="footer__link" style="color: {{ section.settings.link_color }};">
+                {{ link.title | escape }}
+              </a>
+            {%- endfor -%}
+          </nav>
+        </div>
+      {%- endif -%}
+
+      <!-- Customer Service -->
+      {%- if section.settings.show_customer_service and section.settings.customer_service_menu != blank -%}
+        <div class="footer__block">
+          <h3 class="footer__block-heading" style="color: {{ section.settings.heading_color }};">
+            {{ section.settings.customer_service_heading | default: "Customer Service" }}
+          </h3>
+          <nav class="footer__nav">
+            {%- for link in linklists[section.settings.customer_service_menu].links -%}
+              <a href="{{ link.url }}" class="footer__link" style="color: {{ section.settings.link_color }};">
+                {{ link.title | escape }}
+              </a>
+            {%- endfor -%}
+          </nav>
+        </div>
+      {%- endif -%}
+
+      <!-- Contact Info -->
+      {%- if section.settings.show_contact_info -%}
+        <div class="footer__block">
+          <h3 class="footer__block-heading" style="color: {{ section.settings.heading_color }};">
+            {{ section.settings.contact_heading | default: "Get in Touch" }}
+          </h3>
+          <div class="footer__contact">
+            {%- if section.settings.phone_number != blank -%}
+              <div class="footer__contact-item">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+                <span style="color: {{ section.settings.contact_text_color }};">{{ section.settings.phone_number | escape }}</span>
+              </div>
+            {%- endif -%}
+            
+            {%- if section.settings.email_address != blank -%}
+              <div class="footer__contact-item">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                  <polyline points="22,6 12,13 2,6"/>
+                </svg>
+                <span style="color: {{ section.settings.contact_text_color }};">{{ section.settings.email_address | escape }}</span>
+              </div>
+            {%- endif -%}
+            
+            {%- if section.settings.address != blank -%}
+              <div class="footer__contact-item">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+                <span style="color: {{ section.settings.contact_text_color }};">{{ section.settings.address | escape }}</span>
+              </div>
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endif -%}
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="footer__bottom" style="border-color: {{ section.settings.border_color }};">
+      <div class="footer__bottom-content">
+        <div class="footer__copyright">
+          <p style="color: {{ section.settings.copyright_color }};">
+            © {{ 'now' | date: '%Y' }} {{ section.settings.copyright_text | default: shop.name | escape }}. {{ section.settings.copyright_suffix | default: "All rights reserved." }}
+          </p>
+        </div>
+        
+        {%- if section.settings.show_bottom_links -%}
+          <div class="footer__bottom-links">
+            {%- if section.settings.privacy_policy_url != blank -%}
+              <a href="{{ section.settings.privacy_policy_url }}" class="footer__bottom-link" style="color: {{ section.settings.bottom_link_color }};">
+                Privacy Policy
+              </a>
+            {%- endif -%}
+            
+            {%- if section.settings.terms_of_service_url != blank -%}
+              <a href="{{ section.settings.terms_of_service_url }}" class="footer__bottom-link" style="color: {{ section.settings.bottom_link_color }};">
+                Terms of Service
+              </a>
+            {%- endif -%}
+            
+            {%- if section.settings.cookie_policy_url != blank -%}
+              <a href="{{ section.settings.cookie_policy_url }}" class="footer__bottom-link" style="color: {{ section.settings.bottom_link_color }};">
+                Cookie Policy
+              </a>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Company Information"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo Image"
+    },
+    {
+      "type": "text",
+      "id": "brand_name",
+      "label": "Brand Name",
+      "default": "BrightSmile",
+      "info": "Used when no logo image is set"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "min": 50,
+      "max": 300,
+      "step": 10,
+      "default": 120,
+      "unit": "px",
+      "label": "Logo Width"
+    },
+    {
+      "type": "range",
+      "id": "logo_height",
+      "min": 50,
+      "max": 300,
+      "step": 10,
+      "default": 60,
+      "unit": "px",
+      "label": "Logo Height"
+    },
+    {
+      "type": "textarea",
+      "id": "company_description",
+      "label": "Company Description",
+      "default": "Professional teeth whitening solutions that deliver amazing results. Transform your smile with our safe and effective products."
+    },
+    {
+      "type": "header",
+      "content": "Social Media"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_social_media",
+      "default": true,
+      "label": "Show Social Media Links"
+    },
+    {
+      "type": "url",
+      "id": "facebook_url",
+      "label": "Facebook URL"
+    },
+    {
+      "type": "url",
+      "id": "instagram_url",
+      "label": "Instagram URL"
+    },
+    {
+      "type": "url",
+      "id": "twitter_url",
+      "label": "Twitter URL"
+    },
+    {
+      "type": "header",
+      "content": "Quick Links"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quick_links",
+      "default": true,
+      "label": "Show Quick Links"
+    },
+    {
+      "type": "text",
+      "id": "quick_links_heading",
+      "label": "Quick Links Heading",
+      "default": "Quick Links"
+    },
+    {
+      "type": "link_list",
+      "id": "quick_links_menu",
+      "default": "footer",
+      "label": "Quick Links Menu"
+    },
+    {
+      "type": "header",
+      "content": "Customer Service"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_customer_service",
+      "default": true,
+      "label": "Show Customer Service"
+    },
+    {
+      "type": "text",
+      "id": "customer_service_heading",
+      "label": "Customer Service Heading",
+      "default": "Customer Service"
+    },
+    {
+      "type": "link_list",
+      "id": "customer_service_menu",
+      "default": "footer",
+      "label": "Customer Service Menu"
+    },
+    {
+      "type": "header",
+      "content": "Contact Information"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_contact_info",
+      "default": true,
+      "label": "Show Contact Information"
+    },
+    {
+      "type": "text",
+      "id": "contact_heading",
+      "label": "Contact Heading",
+      "default": "Get in Touch"
+    },
+    {
+      "type": "text",
+      "id": "phone_number",
+      "label": "Phone Number",
+      "default": "1-800-BRIGHT-SMILE"
+    },
+    {
+      "type": "text",
+      "id": "email_address",
+      "label": "Email Address",
+      "default": "support@brightsmile.com"
+    },
+    {
+      "type": "textarea",
+      "id": "address",
+      "label": "Address",
+      "default": "123 Smile Street, Dental City, DC 12345"
+    },
+    {
+      "type": "header",
+      "content": "Footer Bottom"
+    },
+    {
+      "type": "text",
+      "id": "copyright_text",
+      "label": "Copyright Text",
+      "default": "BrightSmile"
+    },
+    {
+      "type": "text",
+      "id": "copyright_suffix",
+      "label": "Copyright Suffix",
+      "default": "All rights reserved."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_bottom_links",
+      "default": true,
+      "label": "Show Bottom Links"
+    },
+    {
+      "type": "url",
+      "id": "privacy_policy_url",
+      "label": "Privacy Policy URL"
+    },
+    {
+      "type": "url",
+      "id": "terms_of_service_url",
+      "label": "Terms of Service URL"
+    },
+    {
+      "type": "url",
+      "id": "cookie_policy_url",
+      "label": "Cookie Policy URL"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "footer_bg_color",
+      "label": "Footer Background Color",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "brand_color",
+      "label": "Brand Name Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "description_color",
+      "label": "Description Text Color",
+      "default": "rgba(255, 255, 255, 0.8)"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Section Heading Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "link_color",
+      "label": "Link Color",
+      "default": "rgba(255, 255, 255, 0.8)"
+    },
+    {
+      "type": "color",
+      "id": "contact_text_color",
+      "label": "Contact Text Color",
+      "default": "rgba(255, 255, 255, 0.8)"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Border Color",
+      "default": "rgba(255, 255, 255, 0.2)"
+    },
+    {
+      "type": "color",
+      "id": "copyright_color",
+      "label": "Copyright Text Color",
+      "default": "rgba(255, 255, 255, 0.6)"
+    },
+    {
+      "type": "color",
+      "id": "bottom_link_color",
+      "label": "Bottom Link Color",
+      "default": "rgba(255, 255, 255, 0.6)"
+    }
+  ]
+}
+{% endschema %}

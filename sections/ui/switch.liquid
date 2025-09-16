@@ -1,0 +1,22 @@
+{% comment %}
+  Switch component - Converted from React component
+  Usage: {% render 'switch', name: 'switch-name', checked: false, disabled: false, class: 'custom-class' %}
+{% endcomment %}
+
+{%- assign switch_name = name | default: 'switch' -%}
+{%- assign switch_checked = checked | default: false -%}
+{%- assign switch_disabled = disabled | default: false -%}
+{%- assign switch_class = class | default: '' -%}
+{%- assign switch_id = id | default: switch_name -%}
+
+<div class="switch-wrapper {{ switch_class }}">
+  <input type="checkbox" 
+         id="{{ switch_id }}" 
+         name="{{ switch_name }}" 
+         class="switch"
+         {% if switch_checked %}checked{% endif %}
+         {% if switch_disabled %}disabled{% endif %}>
+  <label for="{{ switch_id }}" class="switch__label">
+    <span class="switch__thumb"></span>
+  </label>
+</div>

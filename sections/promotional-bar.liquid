@@ -1,0 +1,132 @@
+{% comment %}
+  Promotional Bar section - Converted from React component
+{% endcomment %}
+
+{%- if section.settings.show_promotional_bar -%}
+  <div class="promotional-bar promotional-bar--modern" style="background: {{ section.settings.background_gradient }}; color: {{ section.settings.text_color }};">
+    <div class="promotional-bar__container page-width">
+      <div class="promotional-bar__content">
+        {%- if section.settings.icon != blank -%}
+          <span class="promotional-bar__icon">{{ section.settings.icon | escape }}</span>
+        {%- endif -%}
+        
+        {%- if section.settings.link_url != blank -%}
+          <a href="{{ section.settings.link_url }}" class="promotional-bar__link" style="color: {{ section.settings.text_color }};">
+            {{ section.settings.message | escape }}
+          </a>
+        {%- else -%}
+          <span class="promotional-bar__text">{{ section.settings.message | escape }}</span>
+        {%- endif -%}
+        
+        {%- if section.settings.icon != blank -%}
+          <span class="promotional-bar__icon">{{ section.settings.icon | escape }}</span>
+        {%- endif -%}
+      </div>
+      
+      {%- if section.settings.show_close_button -%}
+        <button class="promotional-bar__close" onclick="closePromotionalBar()" aria-label="Close promotional banner" style="color: {{ section.settings.text_color }};">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <script>
+    function closePromotionalBar() {
+      const promotionalBar = document.querySelector('.promotional-bar');
+      if (promotionalBar) {
+        promotionalBar.style.display = 'none';
+        // Store the closed state in localStorage
+        localStorage.setItem('promotional-bar-closed', 'true');
+      }
+    }
+
+    // Check if the bar was previously closed
+    document.addEventListener('DOMContentLoaded', function() {
+      if (localStorage.getItem('promotional-bar-closed') === 'true') {
+        const promotionalBar = document.querySelector('.promotional-bar');
+        if (promotionalBar) {
+          promotionalBar.style.display = 'none';
+        }
+      }
+    });
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Promotional Bar",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Visibility"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_promotional_bar",
+      "default": true,
+      "label": "Show Promotional Bar"
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "message",
+      "label": "Promotional Message",
+      "default": "LIMITED TIME: 30% OFF + FREE SHIPPING on orders over $50"
+    },
+    {
+      "type": "text",
+      "id": "icon",
+      "label": "Icon/Emoji",
+      "default": "🎉",
+      "info": "Add an emoji or icon to display on both sides of the message"
+    },
+    {
+      "type": "url",
+      "id": "link_url",
+      "label": "Link URL",
+      "info": "Optional: Make the message clickable"
+    },
+    {
+      "type": "header",
+      "content": "Appearance"
+    },
+    {
+      "type": "text",
+      "id": "background_gradient",
+      "label": "Background Gradient",
+      "default": "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+      "info": "CSS gradient value (e.g., linear-gradient(135deg, #667eea 0%, #764ba2 100%))"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Close Button"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_close_button",
+      "default": true,
+      "label": "Show Close Button"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Promotional Bar"
+    }
+  ]
+}
+{% endschema %}

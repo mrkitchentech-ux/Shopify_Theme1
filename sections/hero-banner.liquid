@@ -1,0 +1,444 @@
+{% comment %}
+  Hero Section - Converted from React component
+{% endcomment %}
+
+<section class="hero-section hero-section--modern" style="background: {{ section.settings.background_gradient }}; min-height: {{ section.settings.section_height }}vh;">
+  <!-- Background Pattern -->
+  <div class="hero-section__pattern" style="opacity: {{ section.settings.pattern_opacity | divided_by: 100.0 }};">
+    <div class="hero-section__pattern-circle hero-section__pattern-circle--1"></div>
+    <div class="hero-section__pattern-circle hero-section__pattern-circle--2"></div>
+  </div>
+
+  <div class="hero-section__container page-width">
+    <div class="hero-section__grid">
+      <!-- Content -->
+      <div class="hero-section__content">
+        <div class="hero-section__text">
+          {%- if section.settings.heading != blank -%}
+            <h1 class="hero-section__heading" style="color: {{ section.settings.heading_color }};">
+              {{ section.settings.heading | escape }}
+            </h1>
+          {%- endif -%}
+          
+          {%- if section.settings.subheading != blank -%}
+            <p class="hero-section__subheading" style="color: {{ section.settings.subheading_color }};">
+              {{ section.settings.subheading | escape }}
+            </p>
+          {%- endif -%}
+        </div>
+
+        <!-- Trust Indicators -->
+        {%- if section.settings.show_trust_indicators -%}
+          <div class="hero-section__trust-indicators">
+            {%- if section.settings.show_rating -%}
+              <div class="hero-section__trust-item">
+                <div class="hero-section__stars">
+                  {%- for i in (1..5) -%}
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" class="hero-section__star">
+                      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                    </svg>
+                  {%- endfor -%}
+                </div>
+                <span class="hero-section__rating-text" style="color: {{ section.settings.trust_text_color }};">
+                  {{ section.settings.rating_text | default: "4.9/5 Rating" }}
+                </span>
+              </div>
+            {%- endif -%}
+            
+            {%- if section.settings.show_approval -%}
+              <div class="hero-section__trust-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                </svg>
+                <span style="color: {{ section.settings.trust_text_color }};">
+                  {{ section.settings.approval_text | default: "Dentist Approved" }}
+                </span>
+              </div>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+
+        <!-- CTA Buttons -->
+        <div class="hero-section__buttons">
+          {%- if section.settings.primary_button_label != blank and section.settings.primary_button_link != blank -%}
+            <a href="{{ section.settings.primary_button_link }}" class="hero-section__button hero-section__button--primary" style="background-color: {{ section.settings.primary_button_bg }}; color: {{ section.settings.primary_button_text }};">
+              {{ section.settings.primary_button_label | escape }}
+            </a>
+          {%- endif -%}
+          
+          {%- if section.settings.secondary_button_label != blank and section.settings.secondary_button_link != blank -%}
+            <a href="{{ section.settings.secondary_button_link }}" class="hero-section__button hero-section__button--secondary" style="border-color: {{ section.settings.secondary_button_border }}; color: {{ section.settings.secondary_button_text }};">
+              {{ section.settings.secondary_button_label | escape }}
+            </a>
+          {%- endif -%}
+        </div>
+
+        <!-- Features -->
+        {%- if section.settings.show_features -%}
+          <div class="hero-section__features">
+            {%- if section.settings.feature_1_text != blank -%}
+              <div class="hero-section__feature">
+                <div class="hero-section__feature-icon" style="background-color: {{ section.settings.feature_icon_bg }};">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="1" y="3" width="15" height="13"/>
+                    <path d="M16 8h6l-6 6-6-6h6z"/>
+                  </svg>
+                </div>
+                <div class="hero-section__feature-content">
+                  <div class="hero-section__feature-title" style="color: {{ section.settings.feature_text_color }};">
+                    {{ section.settings.feature_1_text | escape }}
+                  </div>
+                  <div class="hero-section__feature-subtitle" style="color: {{ section.settings.feature_subtitle_color }};">
+                    {{ section.settings.feature_1_subtitle | escape }}
+                  </div>
+                </div>
+              </div>
+            {%- endif -%}
+            
+            {%- if section.settings.feature_2_text != blank -%}
+              <div class="hero-section__feature">
+                <div class="hero-section__feature-icon" style="background-color: {{ section.settings.feature_icon_bg }};">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/>
+                    <polyline points="12,6 12,12 16,14"/>
+                  </svg>
+                </div>
+                <div class="hero-section__feature-content">
+                  <div class="hero-section__feature-title" style="color: {{ section.settings.feature_text_color }};">
+                    {{ section.settings.feature_2_text | escape }}
+                  </div>
+                  <div class="hero-section__feature-subtitle" style="color: {{ section.settings.feature_subtitle_color }};">
+                    {{ section.settings.feature_2_subtitle | escape }}
+                  </div>
+                </div>
+              </div>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      <!-- Product Image -->
+      <div class="hero-section__image-container">
+        {%- if section.settings.product_image != blank -%}
+          <div class="hero-section__image-wrapper">
+            <img
+              src="{{ section.settings.product_image | image_url: width: 600 }}"
+              srcset="{%- if section.settings.product_image.width >= 375 -%}{{ section.settings.product_image | image_url: width: 375 }} 375w,{%- endif -%}
+                      {%- if section.settings.product_image.width >= 600 -%}{{ section.settings.product_image | image_url: width: 600 }} 600w,{%- endif -%}
+                      {%- if section.settings.product_image.width >= 900 -%}{{ section.settings.product_image | image_url: width: 900 }} 900w,{%- endif -%}
+                      {{ section.settings.product_image | image_url }} {{ section.settings.product_image.width }}w"
+              sizes="(max-width: 768px) 100vw, 50vw"
+              alt="{{ section.settings.product_image.alt | default: 'Product image' | escape }}"
+              class="hero-section__product-image"
+              loading="lazy"
+            >
+          </div>
+        {%- endif -%}
+        
+        <!-- Floating Elements -->
+        {%- if section.settings.show_discount_badge -%}
+          <div class="hero-section__floating-element hero-section__discount-badge" style="background-color: {{ section.settings.discount_badge_bg }}; color: {{ section.settings.discount_badge_text }};">
+            <div class="hero-section__discount-percentage">{{ section.settings.discount_percentage | default: "30%" }}</div>
+            <div class="hero-section__discount-text">{{ section.settings.discount_text | default: "OFF Today" }}</div>
+          </div>
+        {%- endif -%}
+        
+        {%- if section.settings.show_stock_badge -%}
+          <div class="hero-section__floating-element hero-section__stock-badge" style="background-color: {{ section.settings.stock_badge_bg }}; color: {{ section.settings.stock_badge_text }};">
+            <div class="hero-section__stock-indicator" style="background-color: {{ section.settings.stock_indicator_color }};"></div>
+            <span>{{ section.settings.stock_text | default: "In Stock" }}</span>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero Banner",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Background Settings"
+    },
+    {
+      "type": "text",
+      "id": "background_gradient",
+      "label": "Background Gradient",
+      "default": "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+      "info": "CSS gradient value (e.g., linear-gradient(135deg, #667eea 0%, #764ba2 100%))"
+    },
+    {
+      "type": "range",
+      "id": "section_height",
+      "min": 50,
+      "max": 100,
+      "step": 5,
+      "default": 100,
+      "unit": "vh",
+      "label": "Section Height"
+    },
+    {
+      "type": "range",
+      "id": "pattern_opacity",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 10,
+      "unit": "%",
+      "label": "Background Pattern Opacity"
+    },
+    {
+      "type": "header",
+      "content": "Content Settings"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Main Heading",
+      "default": "Bright White<br/>Smile Today"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Professional teeth whitening that delivers amazing results in just minutes. Get the confident smile you deserve."
+    },
+    {
+      "type": "color",
+      "id": "subheading_color",
+      "label": "Subheading Color",
+      "default": "rgba(255, 255, 255, 0.9)"
+    },
+    {
+      "type": "header",
+      "content": "Trust Indicators"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_trust_indicators",
+      "default": true,
+      "label": "Show Trust Indicators"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_rating",
+      "default": true,
+      "label": "Show Rating"
+    },
+    {
+      "type": "text",
+      "id": "rating_text",
+      "label": "Rating Text",
+      "default": "4.9/5 Rating"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_approval",
+      "default": true,
+      "label": "Show Approval Badge"
+    },
+    {
+      "type": "text",
+      "id": "approval_text",
+      "label": "Approval Text",
+      "default": "Dentist Approved"
+    },
+    {
+      "type": "color",
+      "id": "trust_text_color",
+      "label": "Trust Text Color",
+      "default": "rgba(255, 255, 255, 0.8)"
+    },
+    {
+      "type": "header",
+      "content": "Call-to-Action Buttons"
+    },
+    {
+      "type": "text",
+      "id": "primary_button_label",
+      "label": "Primary Button Label",
+      "default": "Order Now - 30% OFF"
+    },
+    {
+      "type": "url",
+      "id": "primary_button_link",
+      "label": "Primary Button Link"
+    },
+    {
+      "type": "color",
+      "id": "primary_button_bg",
+      "label": "Primary Button Background",
+      "default": "#ff6b6b"
+    },
+    {
+      "type": "color",
+      "id": "primary_button_text",
+      "label": "Primary Button Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "text",
+      "id": "secondary_button_label",
+      "label": "Secondary Button Label",
+      "default": "Learn More"
+    },
+    {
+      "type": "url",
+      "id": "secondary_button_link",
+      "label": "Secondary Button Link"
+    },
+    {
+      "type": "color",
+      "id": "secondary_button_border",
+      "label": "Secondary Button Border Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "secondary_button_text",
+      "label": "Secondary Button Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Features Section"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_features",
+      "default": true,
+      "label": "Show Features"
+    },
+    {
+      "type": "text",
+      "id": "feature_1_text",
+      "label": "Feature 1 Title",
+      "default": "Free Shipping"
+    },
+    {
+      "type": "text",
+      "id": "feature_1_subtitle",
+      "label": "Feature 1 Subtitle",
+      "default": "On orders over $50"
+    },
+    {
+      "type": "text",
+      "id": "feature_2_text",
+      "label": "Feature 2 Title",
+      "default": "Fast Results"
+    },
+    {
+      "type": "text",
+      "id": "feature_2_subtitle",
+      "label": "Feature 2 Subtitle",
+      "default": "See results instantly"
+    },
+    {
+      "type": "color",
+      "id": "feature_icon_bg",
+      "label": "Feature Icon Background",
+      "default": "rgba(255, 255, 255, 0.2)"
+    },
+    {
+      "type": "color",
+      "id": "feature_text_color",
+      "label": "Feature Text Color",
+      "default": "rgba(255, 255, 255, 0.9)"
+    },
+    {
+      "type": "color",
+      "id": "feature_subtitle_color",
+      "label": "Feature Subtitle Color",
+      "default": "rgba(255, 255, 255, 0.7)"
+    },
+    {
+      "type": "header",
+      "content": "Product Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "product_image",
+      "label": "Product Image"
+    },
+    {
+      "type": "header",
+      "content": "Floating Badges"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_discount_badge",
+      "default": true,
+      "label": "Show Discount Badge"
+    },
+    {
+      "type": "text",
+      "id": "discount_percentage",
+      "label": "Discount Percentage",
+      "default": "30%"
+    },
+    {
+      "type": "text",
+      "id": "discount_text",
+      "label": "Discount Text",
+      "default": "OFF Today"
+    },
+    {
+      "type": "color",
+      "id": "discount_badge_bg",
+      "label": "Discount Badge Background",
+      "default": "rgba(255, 255, 255, 0.2)"
+    },
+    {
+      "type": "color",
+      "id": "discount_badge_text",
+      "label": "Discount Badge Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_stock_badge",
+      "default": true,
+      "label": "Show Stock Badge"
+    },
+    {
+      "type": "text",
+      "id": "stock_text",
+      "label": "Stock Text",
+      "default": "In Stock"
+    },
+    {
+      "type": "color",
+      "id": "stock_badge_bg",
+      "label": "Stock Badge Background",
+      "default": "rgba(255, 255, 255, 0.2)"
+    },
+    {
+      "type": "color",
+      "id": "stock_badge_text",
+      "label": "Stock Badge Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "stock_indicator_color",
+      "label": "Stock Indicator Color",
+      "default": "#4ade80"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Banner"
+    }
+  ]
+}
+{% endschema %}

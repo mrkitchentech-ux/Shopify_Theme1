@@ -1,0 +1,416 @@
+{% comment %}
+  Product Showcase section - Converted from React ProductShowcase component
+{% endcomment %}
+
+<div class="product-showcase product-showcase--modern">
+  <div class="product-showcase__container page-width">
+    <div class="product-showcase__header">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="product-showcase__title" style="color: {{ section.settings.heading_color }};">
+          {{ section.settings.heading | escape }}
+        </h2>
+      {%- endif -%}
+      
+      {%- if section.settings.subheading != blank -%}
+        <p class="product-showcase__subtitle" style="color: {{ section.settings.subheading_color }};">
+          {{ section.settings.subheading | escape }}
+        </p>
+      {%- endif -%}
+    </div>
+
+    <div class="product-showcase__grid">
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'product' -%}
+            <div class="product-card product-card--modern" {{ block.shopify_attributes }}>
+              <!-- Product Image -->
+              <div class="product-card__image-container">
+                {%- if block.settings.product != blank -%}
+                  {%- assign product = block.settings.product -%}
+                  <a href="{{ product.url }}" class="product-card__image-link">
+                    {%- if product.featured_image != blank -%}
+                      <img
+                        src="{{ product.featured_image | image_url: width: 400 }}"
+                        srcset="{%- if product.featured_image.width >= 200 -%}{{ product.featured_image | image_url: width: 200 }} 200w,{%- endif -%}
+                                {%- if product.featured_image.width >= 400 -%}{{ product.featured_image | image_url: width: 400 }} 400w,{%- endif -%}
+                                {%- if product.featured_image.width >= 600 -%}{{ product.featured_image | image_url: width: 600 }} 600w,{%- endif -%}
+                                {{ product.featured_image | image_url }} {{ product.featured_image.width }}w"
+                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        alt="{{ product.featured_image.alt | default: product.title | escape }}"
+                        class="product-card__image"
+                        loading="lazy"
+                      >
+                    {%- else -%}
+                      <div class="product-card__placeholder">
+                        <div class="product-card__placeholder-content">
+                          <span class="product-card__placeholder-text">Product Image</span>
+                        </div>
+                      </div>
+                    {%- endif -%}
+                  </a>
+                {%- else -%}
+                  <div class="product-card__placeholder">
+                    <div class="product-card__placeholder-content">
+                      <span class="product-card__placeholder-text">Product Image</span>
+                    </div>
+                  </div>
+                {%- endif -%}
+                
+                <!-- Badge -->
+                {%- if block.settings.badge_text != blank -%}
+                  <div class="product-card__badge" style="background: {{ section.settings.badge_gradient }}; color: {{ section.settings.badge_text_color }};">
+                    {{ block.settings.badge_text | escape }}
+                  </div>
+                {%- endif -%}
+              </div>
+
+              <div class="product-card__content">
+                <!-- Rating -->
+                {%- if section.settings.show_rating -%}
+                  <div class="product-card__rating">
+                    <div class="product-card__stars">
+                      {%- assign rating = block.settings.rating | default: 4.9 -%}
+                      {%- for i in (1..5) -%}
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" class="product-card__star{% if i <= rating %} product-card__star--filled{% endif %}">
+                          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                      {%- endfor -%}
+                    </div>
+                    <span class="product-card__rating-text" style="color: {{ section.settings.rating_text_color }};">
+                      {{ rating }} ({{ block.settings.review_count | default: "1250" }})
+                    </span>
+                  </div>
+                {%- endif -%}
+
+                <!-- Product Title -->
+                {%- if block.settings.product != blank -%}
+                  <h3 class="product-card__title" style="color: {{ section.settings.title_color }};">
+                    <a href="{{ product.url }}" style="color: {{ section.settings.title_color }};">
+                      {{ product.title | escape }}
+                    </a>
+                  </h3>
+                {%- else -%}
+                  <h3 class="product-card__title" style="color: {{ section.settings.title_color }};">
+                    {{ block.settings.product_title | escape }}
+                  </h3>
+                {%- endif -%}
+
+                <!-- Features -->
+                {%- if section.settings.show_features and block.settings.features != blank -%}
+                  <ul class="product-card__features">
+                    {%- assign features = block.settings.features | split: ',' -%}
+                    {%- for feature in features -%}
+                      <li class="product-card__feature" style="color: {{ section.settings.feature_text_color }};">
+                        <div class="product-card__feature-dot" style="background-color: {{ section.settings.feature_dot_color }};"></div>
+                        {{ feature | strip | escape }}
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+                {%- endif -%}
+
+                <!-- Pricing -->
+                {%- if section.settings.show_pricing -%}
+                  <div class="product-card__pricing">
+                    {%- if block.settings.product != blank -%}
+                      {%- assign product = block.settings.product -%}
+                      <span class="product-card__price" style="color: {{ section.settings.price_color }};">
+                        {{ product.price | money }}
+                      </span>
+                      {%- if product.compare_at_price > product.price -%}
+                        <span class="product-card__original-price" style="color: {{ section.settings.original_price_color }};">
+                          {{ product.compare_at_price | money }}
+                        </span>
+                      {%- endif -%}
+                    {%- else -%}
+                      <span class="product-card__price" style="color: {{ section.settings.price_color }};">
+                        {{ block.settings.price | escape }}
+                      </span>
+                      {%- if block.settings.original_price != blank -%}
+                        <span class="product-card__original-price" style="color: {{ section.settings.original_price_color }};">
+                          {{ block.settings.original_price | escape }}
+                        </span>
+                      {%- endif -%}
+                    {%- endif -%}
+                  </div>
+                {%- endif -%}
+
+                <!-- Add to Cart Button -->
+                {%- if section.settings.show_add_to_cart -%}
+                  {%- if block.settings.product != blank -%}
+                    {%- assign product = block.settings.product -%}
+                    <form action="/cart/add" method="post" enctype="multipart/form-data" class="product-card__form">
+                      <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+                      <button type="submit" class="product-card__button" style="background-color: {{ section.settings.button_bg_color }}; color: {{ section.settings.button_text_color }};">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <circle cx="9" cy="21" r="1"></circle>
+                          <circle cx="20" cy="21" r="1"></circle>
+                          <path d="m1 1 4 4 13 1 2 8H6l-2-8z"></path>
+                        </svg>
+                        Add to Cart
+                      </button>
+                    </form>
+                  {%- else -%}
+                    <a href="{{ block.settings.button_link | default: '#' }}" class="product-card__button" style="background-color: {{ section.settings.button_bg_color }}; color: {{ section.settings.button_text_color }};">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="m1 1 4 4 13 1 2 8H6l-2-8z"></path>
+                      </svg>
+                      {{ block.settings.button_text | default: "Add to Cart" }}
+                    </a>
+                  {%- endif -%}
+                {%- endif -%}
+              </div>
+            </div>
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Product Showcase",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Header"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Our Best Sellers"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#000000"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Choose from our most popular teeth whitening solutions, trusted by thousands of customers worldwide."
+    },
+    {
+      "type": "color",
+      "id": "subheading_color",
+      "label": "Subheading Color",
+      "default": "#666666"
+    },
+    {
+      "type": "header",
+      "content": "Product Display Options"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_rating",
+      "default": true,
+      "label": "Show Rating"
+    },
+    {
+      "type": "color",
+      "id": "rating_text_color",
+      "label": "Rating Text Color",
+      "default": "#666666"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_features",
+      "default": true,
+      "label": "Show Features"
+    },
+    {
+      "type": "color",
+      "id": "feature_text_color",
+      "label": "Feature Text Color",
+      "default": "#666666"
+    },
+    {
+      "type": "color",
+      "id": "feature_dot_color",
+      "label": "Feature Dot Color",
+      "default": "#007bff"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_pricing",
+      "default": true,
+      "label": "Show Pricing"
+    },
+    {
+      "type": "color",
+      "id": "price_color",
+      "label": "Price Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "original_price_color",
+      "label": "Original Price Color",
+      "default": "#999999"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_add_to_cart",
+      "default": true,
+      "label": "Show Add to Cart Button"
+    },
+    {
+      "type": "color",
+      "id": "button_bg_color",
+      "label": "Button Background Color",
+      "default": "#007bff"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Product Title Color",
+      "default": "#000000"
+    },
+    {
+      "type": "header",
+      "content": "Badge Settings"
+    },
+    {
+      "type": "text",
+      "id": "badge_gradient",
+      "label": "Badge Gradient",
+      "default": "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+      "info": "CSS gradient value"
+    },
+    {
+      "type": "color",
+      "id": "badge_text_color",
+      "label": "Badge Text Color",
+      "default": "#ffffff"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        },
+        {
+          "type": "text",
+          "id": "product_title",
+          "label": "Product Title",
+          "info": "Used when no product is selected"
+        },
+        {
+          "type": "text",
+          "id": "badge_text",
+          "label": "Badge Text",
+          "default": "Best Seller"
+        },
+        {
+          "type": "range",
+          "id": "rating",
+          "min": 1,
+          "max": 5,
+          "step": 0.1,
+          "default": 4.9,
+          "label": "Rating"
+        },
+        {
+          "type": "text",
+          "id": "review_count",
+          "label": "Review Count",
+          "default": "1250"
+        },
+        {
+          "type": "textarea",
+          "id": "features",
+          "label": "Features",
+          "default": "LED Light Included, 3 Whitening Gels, Mouth Tray",
+          "info": "Separate features with commas"
+        },
+        {
+          "type": "text",
+          "id": "price",
+          "label": "Price",
+          "default": "$49.99",
+          "info": "Used when no product is selected"
+        },
+        {
+          "type": "text",
+          "id": "original_price",
+          "label": "Original Price",
+          "default": "$69.99",
+          "info": "Used when no product is selected"
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Button Text",
+          "default": "Add to Cart"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button Link",
+          "info": "Used when no product is selected"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Showcase",
+      "blocks": [
+        {
+          "type": "product",
+          "settings": {
+            "product_title": "Professional Whitening Kit",
+            "badge_text": "Best Seller",
+            "rating": 4.9,
+            "review_count": "1250",
+            "features": "LED Light Included, 3 Whitening Gels, Mouth Tray",
+            "price": "$49.99",
+            "original_price": "$69.99"
+          }
+        },
+        {
+          "type": "product",
+          "settings": {
+            "product_title": "Advanced Whitening Strips",
+            "badge_text": "Most Popular",
+            "rating": 4.8,
+            "review_count": "890",
+            "features": "14-Day Treatment, Enamel Safe, Easy Application",
+            "price": "$29.99",
+            "original_price": "$39.99"
+          }
+        },
+        {
+          "type": "product",
+          "settings": {
+            "product_title": "Whitening Toothpaste",
+            "badge_text": "New",
+            "rating": 4.7,
+            "review_count": "650",
+            "features": "Daily Use Formula, Fluoride Free, Natural Ingredients",
+            "price": "$19.99",
+            "original_price": "$24.99"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

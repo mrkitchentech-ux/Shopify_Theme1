@@ -1,0 +1,15 @@
+{% comment %}
+  Label component - Converted from React component
+  Usage: {% render 'label', text: 'Label Text', for: 'input-id', class: 'custom-class' %}
+{% endcomment %}
+
+{%- assign label_text = text | default: 'Label' -%}
+{%- assign label_for = for | default: '' -%}
+{%- assign label_class = class | default: '' -%}
+{%- assign label_id = id | default: '' -%}
+
+<label {% if label_id != blank %}id="{{ label_id }}"{% endif %}
+       {% if label_for != blank %}for="{{ label_for }}"{% endif %}
+       class="label {{ label_class }}">
+  {{ label_text | escape }}
+</label>

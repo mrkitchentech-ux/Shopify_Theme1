@@ -1,0 +1,21 @@
+{% comment %}
+  Textarea component - Converted from React component
+  Usage: {% render 'textarea', name: 'textarea-name', placeholder: 'Enter text', rows: 4, class: 'custom-class' %}
+{% endcomment %}
+
+{%- assign textarea_name = name | default: 'textarea' -%}
+{%- assign textarea_placeholder = placeholder | default: '' -%}
+{%- assign textarea_rows = rows | default: 4 -%}
+{%- assign textarea_class = class | default: '' -%}
+{%- assign textarea_id = id | default: textarea_name -%}
+{%- assign textarea_value = value | default: '' -%}
+{%- assign textarea_required = required | default: false -%}
+{%- assign textarea_disabled = disabled | default: false -%}
+
+<textarea id="{{ textarea_id }}" 
+          name="{{ textarea_name }}" 
+          rows="{{ textarea_rows }}"
+          class="textarea {{ textarea_class }}"
+          {% if textarea_placeholder != blank %}placeholder="{{ textarea_placeholder | escape }}"{% endif %}
+          {% if textarea_required %}required{% endif %}
+          {% if textarea_disabled %}disabled{% endif %}>{{ textarea_value | escape }}</textarea>

@@ -1,0 +1,65 @@
+{% comment %}
+  Tooltip component - Converted from React component
+  Usage: {% render 'tooltip', text: 'Tooltip text', trigger: 'Hover me', side: 'top', class: 'custom-class' %}
+{% endcomment %}
+
+{%- assign tooltip_text = text | default: 'Tooltip' -%}
+{%- assign tooltip_trigger = trigger | default: 'Trigger' -%}
+{%- assign tooltip_side = side | default: 'top' -%}
+{%- assign tooltip_class = class | default: '' -%}
+{%- assign tooltip_id = id | default: 'tooltip' -%}
+
+<div class="tooltip-wrapper {{ tooltip_class }}" data-tooltip="{{ tooltip_id }}">
+  <button class="tooltip__trigger" 
+          aria-describedby="{{ tooltip_id }}-content"
+          data-tooltip-trigger="{{ tooltip_id }}">
+    {{ tooltip_trigger }}
+  </button>
+  
+  <div class="tooltip__content tooltip__content--{{ tooltip_side }}" 
+       id="{{ tooltip_id }}-content" 
+       role="tooltip"
+       aria-hidden="true">
+    {{ tooltip_text | escape }}
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const tooltipWrapper = document.querySelector('[data-tooltip="{{ tooltip_id }}"]');
+    if (tooltipWrapper) {
+      const trigger = tooltipWrapper.querySelector('.tooltip__trigger');
+      const content = tooltipWrapper.querySelector('.tooltip__content');
+      
+      if (trigger && content) {
+        let timeout;
+        
+        trigger.addEventListener('mouseenter', function() {
+          clearTimeout(timeout);
+          content.setAttribute('aria-hidden', 'false');
+          content.classList.add('tooltip__content--visible');
+        });
+        
+        trigger.addEventListener('mouseleave', function() {
+          timeout = setTimeout(function() {
+            content.setAttribute('aria-hidden', 'true');
+            content.classList.remove('tooltip__content--visible');
+          }, 100);
+        });
+        
+        trigger.addEventListener('focus', function() {
+          clearTimeout(timeout);
+          content.setAttribute('aria-hidden', 'false');
+          content.classList.add('tooltip__content--visible');
+        });
+        
+        trigger.addEventListener('blur', function() {
+          timeout = setTimeout(function() {
+            content.setAttribute('aria-hidden', 'true');
+            content.classList.remove('tooltip__content--visible');
+          }, 100);
+        });
+      }
+    }
+  });
+</script>

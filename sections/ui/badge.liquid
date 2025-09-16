@@ -1,0 +1,12 @@
+{% comment %}
+  Badge component - Converted from React component
+  Usage: {% render 'badge', variant: 'default', text: 'Badge Text', class: 'custom-class' %}
+{% endcomment %}
+
+{%- assign badge_variant = variant | default: 'default' -%}
+{%- assign badge_text = text | default: 'Badge' -%}
+{%- assign badge_class = class | default: '' -%}
+
+<span class="badge badge--{{ badge_variant }} {{ badge_class }}">
+  {{ badge_text | escape }}
+</span>

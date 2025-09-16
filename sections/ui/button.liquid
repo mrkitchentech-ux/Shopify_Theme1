@@ -1,0 +1,22 @@
+{% comment %}
+  Button component - Converted from React component
+  Usage: {% render 'button', variant: 'default', size: 'default', text: 'Click me', class: 'custom-class' %}
+{% endcomment %}
+
+{%- assign button_variant = variant | default: 'default' -%}
+{%- assign button_size = size | default: 'default' -%}
+{%- assign button_text = text | default: 'Button' -%}
+{%- assign button_class = class | default: '' -%}
+{%- assign button_type = type | default: 'button' -%}
+{%- assign button_href = href | default: '' -%}
+{%- assign button_disabled = disabled | default: false -%}
+
+{%- if button_href != blank -%}
+  <a href="{{ button_href }}" class="btn btn--{{ button_variant }} btn--{{ button_size }} {{ button_class }}"{% if button_disabled %} aria-disabled="true"{% endif %}>
+    {{ button_text | escape }}
+  </a>
+{%- else -%}
+  <button type="{{ button_type }}" class="btn btn--{{ button_variant }} btn--{{ button_size }} {{ button_class }}"{% if button_disabled %} disabled{% endif %}>
+    {{ button_text | escape }}
+  </button>
+{%- endif -%}

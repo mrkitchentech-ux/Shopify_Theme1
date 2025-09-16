@@ -1,0 +1,10 @@
+{% comment %}
+  Skeleton component - Converted from React component
+  Usage: {% render 'skeleton', width: '100px', height: '20px', class: 'custom-class' %}
+{% endcomment %}
+
+{%- assign skeleton_width = width | default: '100%' -%}
+{%- assign skeleton_height = height | default: '20px' -%}
+{%- assign skeleton_class = class | default: '' -%}
+
+<div class="skeleton {{ skeleton_class }}" style="width: {{ skeleton_width }}; height: {{ skeleton_height }};"></div>

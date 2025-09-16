@@ -1,0 +1,24 @@
+{% comment %}
+  Input component - Converted from React component
+  Usage: {% render 'input', type: 'text', placeholder: 'Enter text', name: 'input-name', class: 'custom-class' %}
+{% endcomment %}
+
+{%- assign input_type = type | default: 'text' -%}
+{%- assign input_placeholder = placeholder | default: '' -%}
+{%- assign input_name = name | default: '' -%}
+{%- assign input_value = value | default: '' -%}
+{%- assign input_class = class | default: '' -%}
+{%- assign input_id = id | default: '' -%}
+{%- assign input_required = required | default: false -%}
+{%- assign input_disabled = disabled | default: false -%}
+
+<input
+  type="{{ input_type }}"
+  {%- if input_id != blank -%}id="{{ input_id }}"{%- endif -%}
+  {%- if input_name != blank -%}name="{{ input_name }}"{%- endif -%}
+  {%- if input_placeholder != blank -%}placeholder="{{ input_placeholder | escape }}"{%- endif -%}
+  {%- if input_value != blank -%}value="{{ input_value | escape }}"{%- endif -%}
+  class="input {{ input_class }}"
+  {%- if input_required -%}required{%- endif -%}
+  {%- if input_disabled -%}disabled{%- endif -%}
+>

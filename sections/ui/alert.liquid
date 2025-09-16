@@ -1,0 +1,28 @@
+{% comment %}
+  Alert component - Converted from React component
+  Usage: {% render 'alert', variant: 'default', title: 'Alert Title', description: 'Alert Description', class: 'custom-class' %}
+{% endcomment %}
+
+{%- assign alert_variant = variant | default: 'default' -%}
+{%- assign alert_title = title | default: '' -%}
+{%- assign alert_description = description | default: '' -%}
+{%- assign alert_class = class | default: '' -%}
+{%- assign alert_icon = icon | default: '' -%}
+
+<div class="alert alert--{{ alert_variant }} {{ alert_class }}" role="alert">
+  {%- if alert_icon != blank -%}
+    <div class="alert__icon">
+      {{ alert_icon }}
+    </div>
+  {%- endif -%}
+  
+  <div class="alert__content">
+    {%- if alert_title != blank -%}
+      <h5 class="alert__title">{{ alert_title | escape }}</h5>
+    {%- endif -%}
+    
+    {%- if alert_description != blank -%}
+      <div class="alert__description">{{ alert_description }}</div>
+    {%- endif -%}
+  </div>
+</div>

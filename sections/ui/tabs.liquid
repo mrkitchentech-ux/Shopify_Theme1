@@ -1,0 +1,83 @@
+{% comment %}
+  Tabs component - Converted from React component
+  Usage: {% render 'tabs', tabs: tabs_data, class: 'custom-class' %}
+{% endcomment %}
+
+{%- assign tabs_data = tabs | default: '' -%}
+{%- assign tabs_class = class | default: '' -%}
+{%- assign tabs_id = id | default: 'tabs' -%}
+
+<div class="tabs {{ tabs_class }}" data-tabs="{{ tabs_id }}">
+  {%- if tabs_data != blank -%}
+    {%- assign tabs_array = tabs_data | split: '|||' -%}
+    
+    <!-- Tab List -->
+    <div class="tabs__list">
+      {%- for tab in tabs_array -%}
+        {%- assign tab_parts = tab | split: '||' -%}
+        {%- assign tab_title = tab_parts[0] -%}
+        {%- assign tab_content = tab_parts[1] -%}
+        {%- assign tab_id = tabs_id | append: '-tab-' | append: forloop.index -%}
+        {%- assign content_id = tabs_id | append: '-content-' | append: forloop.index -%}
+        
+        <button class="tabs__trigger{% if forloop.first %} tabs__trigger--active{% endif %}" 
+                data-target="{{ content_id }}" 
+                data-tab="{{ tab_id }}"
+                {% if forloop.first %}aria-selected="true"{% else %}aria-selected="false"{% endif %}>
+          {{ tab_title | escape }}
+        </button>
+      {%- endfor -%}
+    </div>
+    
+    <!-- Tab Content -->
+    <div class="tabs__content-wrapper">
+      {%- for tab in tabs_array -%}
+        {%- assign tab_parts = tab | split: '||' -%}
+        {%- assign tab_title = tab_parts[0] -%}
+        {%- assign tab_content = tab_parts[1] -%}
+        {%- assign content_id = tabs_id | append: '-content-' | append: forloop.index -%}
+        
+        <div class="tabs__content{% if forloop.first %} tabs__content--active{% endif %}" 
+             id="{{ content_id }}"
+             {% if forloop.first %}aria-hidden="false"{% else %}aria-hidden="true"{% endif %}>
+          {{ tab_content }}
+        </div>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const tabsContainer = document.querySelector('[data-tabs="{{ tabs_id }}"]');
+    if (tabsContainer) {
+      const triggers = tabsContainer.querySelectorAll('.tabs__trigger');
+      const contents = tabsContainer.querySelectorAll('.tabs__content');
+      
+      triggers.forEach(trigger => {
+        trigger.addEventListener('click', function() {
+          const targetId = this.getAttribute('data-target');
+          
+          // Remove active state from all triggers and contents
+          triggers.forEach(t => {
+            t.classList.remove('tabs__trigger--active');
+            t.setAttribute('aria-selected', 'false');
+          });
+          contents.forEach(c => {
+            c.classList.remove('tabs__content--active');
+            c.setAttribute('aria-hidden', 'true');
+          });
+          
+          // Add active state to clicked trigger and corresponding content
+          this.classList.add('tabs__trigger--active');
+          this.setAttribute('aria-selected', 'true');
+          const targetContent = document.getElementById(targetId);
+          if (targetContent) {
+            targetContent.classList.add('tabs__content--active');
+            targetContent.setAttribute('aria-hidden', 'false');
+          }
+        });
+      });
+    }
+  });
+</script>

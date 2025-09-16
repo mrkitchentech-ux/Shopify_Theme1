@@ -1,0 +1,19 @@
+{% comment %}
+  Avatar component - Converted from React component
+  Usage: {% render 'avatar', src: 'image.jpg', alt: 'User Avatar', fallback: 'JD', size: 'default', class: 'custom-class' %}
+{% endcomment %}
+
+{%- assign avatar_src = src | default: '' -%}
+{%- assign avatar_alt = alt | default: 'Avatar' -%}
+{%- assign avatar_fallback = fallback | default: 'A' -%}
+{%- assign avatar_size = size | default: 'default' -%}
+{%- assign avatar_class = class | default: '' -%}
+
+<div class="avatar avatar--{{ avatar_size }} {{ avatar_class }}">
+  {%- if avatar_src != blank -%}
+    <img src="{{ avatar_src }}" alt="{{ avatar_alt | escape }}" class="avatar__image">
+  {%- endif -%}
+  <div class="avatar__fallback">
+    {{ avatar_fallback | escape }}
+  </div>
+</div>

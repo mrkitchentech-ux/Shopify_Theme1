@@ -1,0 +1,68 @@
+{% comment %}
+  The collection page template
+{% endcomment %}
+
+<div class="collection page-width">
+  <div class="collection__header">
+    <h1 class="collection__title">{{ collection.title | escape }}</h1>
+    {%- if collection.description != blank -%}
+      <div class="collection__description">
+        {{ collection.description }}
+      </div>
+    {%- endif -%}
+  </div>
+
+  <div class="collection__products">
+    {%- if collection.products.size > 0 -%}
+      <div class="collection__grid">
+        {%- for product in collection.products -%}
+          <div class="collection__item">
+            {% render 'product-card', product: product %}
+          </div>
+        {%- endfor -%}
+      </div>
+    {%- else -%}
+      <div class="collection__empty">
+        <h2>{{ 'sections.collection_list.empty' | t }}</h2>
+        <p>{{ 'sections.collection_list.use_fewer_filters_html' | t: link: collection.url }}</p>
+      </div>
+    {%- endif -%}
+  </div>
+
+  {%- if paginate.pages > 1 -%}
+    <div class="collection__pagination">
+      {% render 'pagination', paginate: paginate %}
+    </div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Collection",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "min": 8,
+      "max": 24,
+      "step": 4,
+      "default": 16,
+      "label": "Products per page"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_collection_description",
+      "default": true,
+      "label": "Show collection description"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_collection_image",
+      "default": false,
+      "label": "Show collection image"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,35 @@
+{% comment %}
+  Card component - Converted from React component
+  Usage: {% render 'card', title: 'Card Title', description: 'Card Description', content: 'Card Content', class: 'custom-class' %}
+{% endcomment %}
+
+{%- assign card_title = title | default: '' -%}
+{%- assign card_description = description | default: '' -%}
+{%- assign card_content = content | default: '' -%}
+{%- assign card_footer = footer | default: '' -%}
+{%- assign card_class = class | default: '' -%}
+
+<div class="card {{ card_class }}">
+  {%- if card_title != blank or card_description != blank -%}
+    <div class="card__header">
+      {%- if card_title != blank -%}
+        <h3 class="card__title">{{ card_title | escape }}</h3>
+      {%- endif -%}
+      {%- if card_description != blank -%}
+        <p class="card__description">{{ card_description | escape }}</p>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+  
+  {%- if card_content != blank -%}
+    <div class="card__content">
+      {{ card_content }}
+    </div>
+  {%- endif -%}
+  
+  {%- if card_footer != blank -%}
+    <div class="card__footer">
+      {{ card_footer }}
+    </div>
+  {%- endif -%}
+</div>

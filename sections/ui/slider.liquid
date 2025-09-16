@@ -1,0 +1,28 @@
+{% comment %}
+  Slider component - Converted from React component
+  Usage: {% render 'slider', name: 'slider-name', min: 0, max: 100, value: 50, step: 1, class: 'custom-class' %}
+{% endcomment %}
+
+{%- assign slider_name = name | default: 'slider' -%}
+{%- assign slider_min = min | default: 0 -%}
+{%- assign slider_max = max | default: 100 -%}
+{%- assign slider_value = value | default: 50 -%}
+{%- assign slider_step = step | default: 1 -%}
+{%- assign slider_class = class | default: '' -%}
+{%- assign slider_id = id | default: slider_name -%}
+{%- assign slider_disabled = disabled | default: false -%}
+
+<div class="slider-wrapper {{ slider_class }}">
+  <input type="range" 
+         id="{{ slider_id }}" 
+         name="{{ slider_name }}" 
+         min="{{ slider_min }}" 
+         max="{{ slider_max }}" 
+         value="{{ slider_value }}" 
+         step="{{ slider_step }}"
+         class="slider"
+         {% if slider_disabled %}disabled{% endif %}>
+  <div class="slider__track">
+    <div class="slider__range" style="width: {{ slider_value }}%;"></div>
+  </div>
+</div>

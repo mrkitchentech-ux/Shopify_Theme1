@@ -1,0 +1,9 @@
+{% comment %}
+  Separator component - Converted from React component
+  Usage: {% render 'separator', orientation: 'horizontal', class: 'custom-class' %}
+{% endcomment %}
+
+{%- assign separator_orientation = orientation | default: 'horizontal' -%}
+{%- assign separator_class = class | default: '' -%}
+
+<div class="separator separator--{{ separator_orientation }} {{ separator_class }}"></div>

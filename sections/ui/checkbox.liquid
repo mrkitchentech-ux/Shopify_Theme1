@@ -1,0 +1,32 @@
+{% comment %}
+  Checkbox component - Converted from React component
+  Usage: {% render 'checkbox', name: 'checkbox-name', label: 'Checkbox Label', checked: false, class: 'custom-class' %}
+{% endcomment %}
+
+{%- assign checkbox_name = name | default: 'checkbox' -%}
+{%- assign checkbox_label = label | default: '' -%}
+{%- assign checkbox_checked = checked | default: false -%}
+{%- assign checkbox_class = class | default: '' -%}
+{%- assign checkbox_id = id | default: checkbox_name -%}
+{%- assign checkbox_value = value | default: 'on' -%}
+{%- assign checkbox_disabled = disabled | default: false -%}
+
+<div class="checkbox-wrapper {{ checkbox_class }}">
+  <input type="checkbox" 
+         id="{{ checkbox_id }}" 
+         name="{{ checkbox_name }}" 
+         value="{{ checkbox_value }}"
+         class="checkbox"
+         {% if checkbox_checked %}checked{% endif %}
+         {% if checkbox_disabled %}disabled{% endif %}>
+  <label for="{{ checkbox_id }}" class="checkbox__label">
+    <span class="checkbox__indicator">
+      <svg class="checkbox__check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20,6 9,17 4,12"></polyline>
+      </svg>
+    </span>
+    {%- if checkbox_label != blank -%}
+      <span class="checkbox__text">{{ checkbox_label | escape }}</span>
+    {%- endif -%}
+  </label>
+</div>

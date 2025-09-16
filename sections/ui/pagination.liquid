@@ -1,0 +1,96 @@
+{% comment %}
+  Pagination component - Converted from React component
+  Usage: {% render 'pagination', current_page: 1, total_pages: 10, base_url: '/products', class: 'custom-class' %}
+{% endcomment %}
+
+{%- assign pagination_current = current_page | default: 1 -%}
+{%- assign pagination_total = total_pages | default: 1 -%}
+{%- assign pagination_base_url = base_url | default: '' -%}
+{%- assign pagination_class = class | default: '' -%}
+
+<nav class="pagination {{ pagination_class }}" role="navigation" aria-label="pagination">
+  <ul class="pagination__content">
+    {%- if pagination_current > 1 -%}
+      <li class="pagination__item">
+        <a href="{{ pagination_base_url }}{% if pagination_current > 2 %}?page={{ pagination_current | minus: 1 }}{% endif %}" 
+           class="pagination__link pagination__link--previous" 
+           aria-label="Go to previous page">
+          <svg class="pagination__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15,18 9,12 15,6"></polyline>
+          </svg>
+          <span>Previous</span>
+        </a>
+      </li>
+    {%- endif -%}
+    
+    {%- assign start_page = pagination_current | minus: 2 -%}
+    {%- assign end_page = pagination_current | plus: 2 -%}
+    
+    {%- if start_page < 1 -%}
+      {%- assign start_page = 1 -%}
+    {%- endif -%}
+    
+    {%- if end_page > pagination_total -%}
+      {%- assign end_page = pagination_total -%}
+    {%- endif -%}
+    
+    {%- if start_page > 1 -%}
+      <li class="pagination__item">
+        <a href="{{ pagination_base_url }}" class="pagination__link">1</a>
+      </li>
+      {%- if start_page > 2 -%}
+        <li class="pagination__item">
+          <span class="pagination__ellipsis" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="1"></circle>
+              <circle cx="19" cy="12" r="1"></circle>
+              <circle cx="5" cy="12" r="1"></circle>
+            </svg>
+            <span class="sr-only">More pages</span>
+          </span>
+        </li>
+      {%- endif -%}
+    {%- endif -%}
+    
+    {%- for page in (start_page..end_page) -%}
+      <li class="pagination__item">
+        {%- if page == pagination_current -%}
+          <span class="pagination__link pagination__link--active" aria-current="page">{{ page }}</span>
+        {%- else -%}
+          <a href="{{ pagination_base_url }}{% if page > 1 %}?page={{ page }}{% endif %}" class="pagination__link">{{ page }}</a>
+        {%- endif -%}
+      </li>
+    {%- endfor -%}
+    
+    {%- if end_page < pagination_total -%}
+      {%- if end_page < pagination_total | minus: 1 -%}
+        <li class="pagination__item">
+          <span class="pagination__ellipsis" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="1"></circle>
+              <circle cx="19" cy="12" r="1"></circle>
+              <circle cx="5" cy="12" r="1"></circle>
+            </svg>
+            <span class="sr-only">More pages</span>
+          </span>
+        </li>
+      {%- endif -%}
+      <li class="pagination__item">
+        <a href="{{ pagination_base_url }}?page={{ pagination_total }}" class="pagination__link">{{ pagination_total }}</a>
+      </li>
+    {%- endif -%}
+    
+    {%- if pagination_current < pagination_total -%}
+      <li class="pagination__item">
+        <a href="{{ pagination_base_url }}?page={{ pagination_current | plus: 1 }}" 
+           class="pagination__link pagination__link--next" 
+           aria-label="Go to next page">
+          <span>Next</span>
+          <svg class="pagination__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9,18 15,12 9,6"></polyline>
+          </svg>
+        </a>
+      </li>
+    {%- endif -%}
+  </ul>
+</nav>
