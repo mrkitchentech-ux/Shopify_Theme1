@@ -406,12 +406,101 @@ theme.navigation = {
   }
 };
 
+// Hero Banner functionality
+theme.heroBanner = {
+  init: function() {
+    this.bindEvents();
+  },
+
+  bindEvents: function() {
+    // Smooth scroll for hero banner buttons
+    document.addEventListener('click', function(e) {
+      if (e.target.matches('.hero-banner__button')) {
+        const href = e.target.getAttribute('href');
+        if (href && href.startsWith('#')) {
+          e.preventDefault();
+          const target = document.querySelector(href);
+          if (target) {
+            target.scrollIntoView({
+              behavior: 'smooth',
+              block: 'start'
+            });
+          }
+        }
+      }
+    });
+  }
+};
+
+// Featured Collection functionality
+theme.featuredCollection = {
+  init: function() {
+    this.bindEvents();
+  },
+
+  bindEvents: function() {
+    // Add loading states for product images
+    const productImages = document.querySelectorAll('.featured-collection__product-image img');
+    productImages.forEach(img => {
+      img.addEventListener('load', function() {
+        this.style.opacity = '1';
+      });
+      
+      // Set initial opacity for loading effect
+      img.style.opacity = '0';
+      img.style.transition = 'opacity 0.3s ease';
+    });
+
+    // Add hover effects for product cards
+    const productCards = document.querySelectorAll('.featured-collection__product');
+    productCards.forEach(card => {
+      card.addEventListener('mouseenter', function() {
+        this.style.transform = 'translateY(-0.2rem)';
+      });
+      
+      card.addEventListener('mouseleave', function() {
+        this.style.transform = 'translateY(0)';
+      });
+    });
+  }
+};
+
+// Rich Text functionality
+theme.richText = {
+  init: function() {
+    this.bindEvents();
+  },
+
+  bindEvents: function() {
+    // Add smooth scrolling for internal links
+    const richTextLinks = document.querySelectorAll('.rich-text__content a');
+    richTextLinks.forEach(link => {
+      const href = link.getAttribute('href');
+      if (href && href.startsWith('#')) {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          const target = document.querySelector(href);
+          if (target) {
+            target.scrollIntoView({
+              behavior: 'smooth',
+              block: 'start'
+            });
+          }
+        });
+      }
+    });
+  }
+};
+
 // Initialize theme when DOM is ready
 document.addEventListener('DOMContentLoaded', function() {
   theme.cart.init();
   theme.search.init();
   theme.product.init();
   theme.navigation.init();
+  theme.heroBanner.init();
+  theme.featuredCollection.init();
+  theme.richText.init();
 });
 
 // Export for global access

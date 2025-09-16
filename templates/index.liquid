@@ -2,178 +2,51 @@
   The home page template
 {% endcomment %}
 
-{%- liquid
-  assign body_font_bold = settings.type_body_font | font_modify: 'weight', 'bold'
-  assign body_font_italic = settings.type_body_font | font_modify: 'style', 'italic'
-  assign body_font_bold_italic = body_font_bold | font_modify: 'style', 'italic'
--%}
-
-{%- style -%}
-  .section-{{ section.id }}-padding {
-    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
-    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
-  }
-
-  @media screen and (min-width: 750px) {
-    .section-{{ section.id }}-padding {
-      padding-top: {{ section.settings.padding_top }}px;
-      padding-bottom: {{ section.settings.padding_bottom }}px;
-    }
-  }
-{%- endstyle -%}
-
-<div class="color-{{ section.settings.color_scheme }} gradient">
-  <div class="page-width">
-    <div class="section-{{ section.id }}-padding">
-      {%- for block in section.blocks -%}
-        {%- case block.type -%}
-          {%- when 'hero-banner' -%}
-            {% render 'hero-banner', block: block %}
-          {%- when 'featured-collection' -%}
-            {% render 'featured-collection', block: block %}
-          {%- when 'rich-text' -%}
-            {% render 'rich-text', block: block %}
-        {%- endcase -%}
-      {%- endfor -%}
-    </div>
-  </div>
-</div>
+{%- for section in sections -%}
+  {%- case section.type -%}
+    {%- when 'hero-banner' -%}
+      {% section 'hero-banner' %}
+    {%- when 'featured-collection' -%}
+      {% section 'featured-collection' %}
+    {%- when 'rich-text' -%}
+      {% section 'rich-text' %}
+  {%- endcase -%}
+{%- endfor -%}
 
 {% schema %}
 {
   "name": "Homepage",
-  "tag": "section",
-  "class": "section",
-  "settings": [
-    {
-      "type": "header",
-      "content": "Section padding"
-    },
-    {
-      "type": "range",
-      "id": "padding_top",
-      "min": 0,
-      "max": 100,
-      "step": 4,
-      "unit": "px",
-      "label": "Top padding",
-      "default": 36
-    },
-    {
-      "type": "range",
-      "id": "padding_bottom",
-      "min": 0,
-      "max": 100,
-      "step": 4,
-      "unit": "px",
-      "label": "Bottom padding",
-      "default": 36
-    },
-    {
-      "type": "color_scheme",
-      "id": "color_scheme",
-      "label": "Color scheme",
-      "default": "background-1"
-    }
-  ],
-  "blocks": [
-    {
+  "sections": {
+    "hero-banner": {
       "type": "hero-banner",
-      "name": "Hero Banner",
-      "limit": 1,
-      "settings": [
-        {
-          "type": "image_picker",
-          "id": "image",
-          "label": "Image"
-        },
-        {
-          "type": "text",
-          "id": "heading",
-          "default": "Welcome to our store",
-          "label": "Heading"
-        },
-        {
-          "type": "text",
-          "id": "subheading",
-          "default": "Discover amazing products",
-          "label": "Subheading"
-        },
-        {
-          "type": "url",
-          "id": "button_link",
-          "label": "Button link"
-        },
-        {
-          "type": "text",
-          "id": "button_label",
-          "default": "Shop Now",
-          "label": "Button label"
-        }
-      ]
+      "settings": {
+        "image": "",
+        "heading": "Welcome to our store",
+        "subheading": "Discover amazing products",
+        "button_link": "",
+        "button_label": "Shop Now"
+      }
     },
-    {
+    "featured-collection": {
       "type": "featured-collection",
-      "name": "Featured Collection",
-      "limit": 1,
-      "settings": [
-        {
-          "type": "text",
-          "id": "heading",
-          "default": "Featured Products",
-          "label": "Heading"
-        },
-        {
-          "type": "collection",
-          "id": "collection",
-          "label": "Collection"
-        },
-        {
-          "type": "range",
-          "id": "products_to_show",
-          "min": 2,
-          "max": 25,
-          "step": 1,
-          "default": 4,
-          "label": "Maximum products to show"
-        }
-      ]
+      "settings": {
+        "heading": "Featured Products",
+        "collection": "",
+        "products_to_show": 4
+      }
     },
-    {
+    "rich-text": {
       "type": "rich-text",
-      "name": "Rich Text",
-      "limit": 1,
-      "settings": [
-        {
-          "type": "text",
-          "id": "heading",
-          "default": "Talk about your brand",
-          "label": "Heading"
-        },
-        {
-          "type": "richtext",
-          "id": "text",
-          "default": "<p>Use this text to share information about your brand with your customers. Describe a product, share announcements, or welcome customers to your store.</p>",
-          "label": "Text"
-        }
-      ]
+      "settings": {
+        "heading": "Talk about your brand",
+        "text": "<p>Use this text to share information about your brand with your customers. Describe a product, share announcements, or welcome customers to your store.</p>"
+      }
     }
-  ],
-  "presets": [
-    {
-      "name": "Homepage",
-      "blocks": [
-        {
-          "type": "hero-banner"
-        },
-        {
-          "type": "featured-collection"
-        },
-        {
-          "type": "rich-text"
-        }
-      ]
-    }
+  },
+  "order": [
+    "hero-banner",
+    "featured-collection", 
+    "rich-text"
   ]
 }
 {% endschema %}
